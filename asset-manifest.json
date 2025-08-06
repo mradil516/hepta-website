@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/hepta-website/static/css/main.cb9cb089.css",
+    "main.js": "/hepta-website/static/js/main.63f09a6f.js",
+    "index.html": "/hepta-website/index.html",
+    "main.cb9cb089.css.map": "/hepta-website/static/css/main.cb9cb089.css.map",
+    "main.63f09a6f.js.map": "/hepta-website/static/js/main.63f09a6f.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.cb9cb089.css",
+    "static/js/main.63f09a6f.js"
+  ]
+}
