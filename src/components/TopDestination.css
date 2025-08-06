@@ -1,0 +1,90 @@
+.top-destination-section {
+  max-width: 900px;
+  margin: 0 auto 80px;
+  text-align: center;
+  font-family: 'Georgia', serif;
+  padding: 0 20px;
+}
+
+.top-destination-title {
+  font-weight: 900;
+  font-size: 1.6rem;
+  margin-bottom: 12px;
+  color: #222;
+}
+
+.top-destination-desc {
+  font-size: 0.95rem;
+  color: #777;
+  max-width: 660px;
+  margin: 0 auto 40px;
+  line-height: 1.5;
+}
+
+.destination-cards {
+  display: flex;
+  justify-content: center;
+  gap: 26px;
+  flex-wrap: wrap;
+}
+
+.destination-card {
+  width: 180px;
+  text-align: left;
+  font-weight: 600;
+  color: #111;
+  font-size: 0.9rem;
+  font-family: Arial, sans-serif;
+  transform: translateY(40px);
+  opacity: 0;
+  transition: transform 0.6s ease, opacity 0.6s ease;
+}
+
+.destination-card.animate-pop {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.destination-image {
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.destination-title {
+  font-weight: 700;
+  margin-bottom: 6px;
+  font-size: 1.03rem;
+  letter-spacing: -0.03em;
+  cursor: pointer;
+  color: #333;
+}
+
+.destination-title:hover {
+  color: #1eb2a6;
+}
+
+/* Star rating */
+.star-rating {
+  color: #37b499;
+  font-weight: 400;
+}
+
+.star {
+  font-size: 15px;
+  margin-right: 3px;
+  line-height: 1;
+}
+
+.star.empty {
+  color: #c5c5c5;
+}
+
+.destination-reviews {
+  margin-top: 4px;
+  font-weight: 400;
+  font-size: 0.75rem;
+  color: #b4b4b4;
+}
