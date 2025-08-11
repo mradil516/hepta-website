@@ -1,125 +1,169 @@
-import React, { useState, useEffect, useRef } from 'react';
-import './BlogPost.css';
-
-const sliderImages = [
-  'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80',
-  'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80',
-  'https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=600&q=80'
+import React, { useState, useEffect, useRef } from "react";
+import "./BlogPost.css";
+/*
+  Usage:
+  <BlogPost />
+*/
+const sampleCards = [
+  {
+    id: 1,
+    title: "45 Best Places To Unwind",
+    excerpt:
+      "Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.",
+    image:
+      "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=60",
+  },
+  {
+    id: 2,
+    title: "45 Best Places To Unwind",
+    excerpt:
+      "For far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.",
+    image:
+      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=60",
+  },
+  {
+    id: 3,
+    title: "45 Best Places To Unwind",
+    excerpt:
+      "For far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.",
+    image:
+      "https://images.unsplash.com/photo-1754465164919-ea935adfb7db?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHw5fHx8ZW58MHx8fHx8"
+  },
 ];
 
-const blogPosts = [
+const carouselImages = [
   {
-    image: 'https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=400&q=80',
-    date: 'FEBRUARY 26, 2018',
-    title: '15 Best Places To Unwind',
-    desc: 'Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.',
+    id: 1,
+    image:
+      "https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=1500&q=60",
+    alt: "city street backpacker",
   },
   {
-    image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=400&q=80',
-    date: 'FEBRUARY 26, 2018',
-    title: '15 Best Places To Unwind',
-    desc: 'Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.',
+    id: 2,
+    image:
+      "https://images.unsplash.com/photo-1491553895911-0055eca6402d?auto=format&fit=crop&w=1500&q=60",
+    alt: "bridge view",
   },
   {
-    image: 'https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=400&q=80',
-    date: 'FEBRUARY 26, 2018',
-    title: '15 Best Places To Unwind',
-    desc: 'Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.',
+    id: 3,
+    image:
+      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1500&q=60",
+    alt: "living room interior",
   },
 ];
 
-export default function Blog() {
-  const [currentSlide, setCurrentSlide] = useState(0);
-  const blogCardRefs = useRef([]);
-  const blogHeaderRef = useRef(null);
-
-  const nextSlide = () => {
-    setCurrentSlide((prev) => (prev + 1) % sliderImages.length);
-  };
-
-  const prevSlide = () => {
-    setCurrentSlide((prev) => (prev - 1 + sliderImages.length) % sliderImages.length);
-  };
+export default function BlogPost() {
+  // carousel state
+  const [index, setIndex] = useState(0);
+  const timeoutRef = useRef(null);
+  const delay = 4500;
 
   useEffect(() => {
-    const interval = setInterval(nextSlide, 4000);
-    return () => clearInterval(interval);
-  }, []);
+    resetAutoPlay();
+    return () => {
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    };
 
-  // Scroll pop-up animation logic
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('animate-pop');
-          }
-        });
-      },
-      { threshold: 0.3 }
-    );
+  }, [index]);
 
-    if (blogHeaderRef.current) observer.observe(blogHeaderRef.current);
-    blogCardRefs.current.forEach(ref => {
-      if (ref) observer.observe(ref);
-    });
+  function resetAutoPlay() {
+    if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    timeoutRef.current = setTimeout(() => {
+      setIndex((prev) => (prev + 1) % carouselImages.length);
+    }, delay);
+  }
 
-    return () => observer.disconnect();
-  }, []);
+  function goTo(i) {
+    setIndex(i);
+  }
+
+  function prev() {
+    setIndex((prev) => (prev - 1 + carouselImages.length) % carouselImages.length);
+  }
+
+  function next() {
+    setIndex((prev) => (prev + 1) % carouselImages.length);
+  }
 
   return (
-    <div className="main-container">
-      {/* Hero Section */}
-      <section className="hero-section">
-        <h1>International Tour Management.</h1>
-        <p className="hero-desc">
-          Far far away, behind the word mountains, far from the countries Vokalia and Consonantia,
-          there live the blind texts. Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean.
-        </p>
+    <div className="bp-root">
+      {/* International Tour Management (white) */}
+      <section className="bp-white-section">
+        <div className="bp-container bp-center">
+          <h2 className="bp-hero-title">International Tour Management.</h2>
+          <p className="bp-hero-sub">
+            Far far away, behind the word mountains, far from the countries Vokalia and Consonantia,
+            there live the blind texts. Separated they live in Bookmarksgrove right at the coast of the
+            Semantics, a large language ocean.
+          </p>
 
-        <div className="slider-container">
-          <img
-            src={sliderImages[currentSlide]}
-            alt="Main Slider"
-            className="slider-img"
-          />
-          <button className="slider-arrow left" onClick={prevSlide}>&#8592;</button>
-          <button className="slider-arrow right" onClick={nextSlide}>&#8594;</button>
-          <div className="slider-dots">
-            {sliderImages.map((_, idx) => (
-              <span
-                key={idx}
-                className={`slider-dot ${idx === currentSlide ? 'active' : ''}`}
-              ></span>
-            ))}
+          <div className="bp-carousel-wrapper">
+            {/* left angled teal shape */}
+            <div className="bp-angled-left" />
+
+            <div className="bp-carousel">
+              <button className="bp-arrow bp-arrow-left" onClick={prev} aria-label="previous">
+                ‹
+              </button>
+
+              <div className="bp-carousel-stage">
+                {carouselImages.map((item, i) => (
+                  <div
+                    key={item.id}
+                    className={`bp-slide ${i === index ? "active" : ""}`}
+                    style={{ transform: `translateX(${(i - index) * 100}%)` }}
+                  >
+                    <img src={item.image} alt={item.alt} />
+                  </div>
+                ))}
+              </div>
+
+              <button className="bp-arrow bp-arrow-right" onClick={next} aria-label="next">
+                ›
+              </button>
+
+              <div className="bp-dots">
+                {carouselImages.map((_, i) => (
+                  <button
+                    key={i}
+                    className={`bp-dot ${i === index ? "active" : ""}`}
+                    onClick={() => goTo(i)}
+                    aria-label={`go to slide ${i + 1}`}
+                  />
+                ))}
+              </div>
+            </div>
+
+            {/* right angled teal shape */}
+            <div className="bp-angled-right" />
           </div>
         </div>
       </section>
 
-      {/* Blog Section */}
-      <section className="blog-section" ref={blogHeaderRef}>
-        <h2>Recent Blog Post</h2>
-        <p className="blog-desc">
-          Far far away, behind the word mountains, far from the countries
-          Vokalia and Consonantia, there live the blind texts. Separated they
-          live in Bookmarksgrove right at the coast of the Semantics, a
-          large language ocean.
-        </p>
-        <div className="blog-cards">
-          {blogPosts.map((post, i) => (
-            <div
-              className="blog-card"
-              key={i}
-              ref={el => blogCardRefs.current[i] = el}
-            >
-              <img src={post.image} alt="Blog" className="blog-card-img" />
-              <div className="blog-card-content">
-                <div className="blog-card-date">{post.date}</div>
-                <div className="blog-card-title">{post.title}</div>
-                <div className="blog-card-desc">{post.desc}</div>
-              </div>
-            </div>
-          ))}
+      {/* Recent Blog Post teal section */}
+      <section className="bp-teal-section">
+        <div className="bp-container">
+          <h2 className="bp-section-title">Recent Blog Post</h2>
+          <p className="bp-section-sub">
+            Far far away, behind the word mountains, far from the countries Vokalia and Consonantia,
+            there live the blind texts. Separated they live in Bookmarksgrove right at the coast of the
+            Semantics, a large language ocean.
+          </p>
+
+          <div className="bp-cards">
+            {sampleCards.map((card) => (
+              <article key={card.id} className="bp-card">
+                <div className="bp-card-media">
+                  <img src={card.image} alt={card.title} />
+                </div>
+                <div className="bp-card-body">
+                  <span className="bp-meta">January 9, 2025</span>
+                  <h3 className="bp-card-title">{card.title}</h3>
+                  <p className="bp-card-excerpt">{card.excerpt}</p>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
     </div>

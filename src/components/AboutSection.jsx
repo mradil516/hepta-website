@@ -1,7 +1,7 @@
 import React, { useRef, useEffect } from 'react';
-import './About.css';
+import './AboutSection.css';
 
-const About = () => {
+const AboutSection = () => {
   const textRef = useRef(null);
   const imageRef = useRef(null);
 
@@ -11,8 +11,8 @@ const About = () => {
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
+      (entries) => {
+        entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('animate-pop');
           }
@@ -28,7 +28,7 @@ const About = () => {
   }, []);
 
   return (
-    <section className="about-section" id="about">
+    <section className="about-section" id="about-section">
       <div className="about-image" ref={imageRef}>
         <img
           src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34"
@@ -36,7 +36,10 @@ const About = () => {
         />
       </div>
 
-      <div className="about-text" ref={textRef}>
+      <div
+        className="about-text"
+        ref={textRef}
+      >
         <h2>Welcome To Our Website</h2>
         <p>
           Far far away, behind the word mountains, far from the countries Vokalia and Consonantia,
@@ -48,7 +51,13 @@ const About = () => {
           regelialia.
         </p>
 
-        <div className="video-link" onClick={handleWatchVideo}>
+        <div
+          className="video-link"
+          onClick={handleWatchVideo}
+          role="button"
+          tabIndex={0}
+          onKeyPress={(e) => { if (e.key === 'Enter') handleWatchVideo(); }}
+        >
           <span className="play-icon">&#9658;</span>
           <span className="video-text">WATCH THE VIDEO</span>
         </div>
@@ -57,4 +66,4 @@ const About = () => {
   );
 };
 
-export default About;
+export default AboutSection;

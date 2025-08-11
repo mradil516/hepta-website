@@ -1,59 +1,37 @@
-import React, { useState, useEffect, useRef } from 'react';
+// Hero.jsx
+import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import './Hero.css';
 
-const Hero = () => {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const contentRef = useRef(null);
+export default function Hero() {
+  const navigate = useNavigate();
 
-  const toggleMenu = () => setMenuOpen(!menuOpen);
-  const reloadPage = () => window.location.reload();
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('animate-pop');
-        }
-      },
-      { threshold: 0.4 }
-    );
-
-    if (contentRef.current) {
-      observer.observe(contentRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, []);
+  const handleColorlibClick = () => {
+    window.open('https://colorlib.com', '_blank');
+  };
 
   return (
-    <header className="hero">
-      <nav className="navbar">
-        <div className="logo" onClick={reloadPage}>Hepta</div>
-        <div className="hamburger" onClick={toggleMenu}>&#9776;</div>
-      </nav>
-
-      {menuOpen && (
-        <div className="side-menu">
-          <ul>
-            <li>Home</li>
-            <li>Hotels</li>
-            <li>About Us</li>
-            <li>Gallery</li>
-            <li>News</li>
-            <li>Contact</li>
-          </ul>
+    <header className="hero" id="home">
+      <div className="hero-overlay">
+        <div className="hero-content">
+          <h1>Travel & Tours</h1>
+          <p>
+            A free template by{" "}
+            <span
+              onClick={handleColorlibClick}
+              style={{ cursor: "pointer", textDecoration: "underline" }}
+            >
+              Colorlib
+            </span>. Download and share!
+          </p>
+          <div className="hero-actions">
+            <button onClick={() => window.open('https://colorlib.com', '_blank')}>
+              Visit Colorlib
+            </button>
+          </div>
         </div>
-      )}
-
-      <div className="hero-content" ref={contentRef}>
-        <h1>Travel & Tours</h1>
-        <p>A free template by <span>Colorlib</span>. Download and share!</p>
-        <button onClick={reloadPage}>Visit Colorlib</button>
+        {<button className="scroll-down" onClick={() => navigate('/about')}>SCROLL DOWN</button>}
       </div>
-
-      <a href="#about" className="scroll-down">SCROLL DOWN</a>
     </header>
   );
-};
-
-export default Hero;
+}

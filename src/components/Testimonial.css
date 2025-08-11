@@ -22,7 +22,7 @@
   max-width: 280px;
   text-align: left;
   color: #444;
-  font-style: normal; /* keep italic only on text */
+  font-style: normal; 
   display: flex;
   flex-direction: column;
   align-items: center;

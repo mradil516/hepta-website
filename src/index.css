@@ -1,20 +1,22 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+/* Reset */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* Smooth scroll for in-page anchors (still useful) */
+html { scroll-behavior: smooth; }
 
 body {
-  font-family: 'Segoe UI', sans-serif;
+  font-family: 'Arial', sans-serif;
   background: #fff;
   color: #333;
   line-height: 1.6;
 }
 
-h1, h2, h3, h4 {
-  font-weight: 600;
-}
+/* Basic button styling */
+button { padding: 10px 20px; border: none; background-color: #007bff; color: #fff; cursor: pointer; border-radius: 4px; }
+button:hover { background-color: #0056b3; }
 
-section {
-  padding: 4rem 0;
-}
+/* Utility */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+/* Ensure sections don't hide under fixed navbar (navbar height ~72px) */
+section, .page-section { scroll-margin-top: 88px; }

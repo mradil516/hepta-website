@@ -1,0 +1,71 @@
+.hero-navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  width: 100%;
+  height: 72px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  background: transparent; 
+}
+
+.brand {
+  font-weight: 900;
+  font-size: 1.4rem;
+}
+
+.brand-link {
+  color: #fff;
+  text-decoration: none;
+}
+
+.navbar-hamburger {
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+  border: none;
+  gap: 5px;
+  cursor: pointer;
+  width: 42px;
+  height: 42px;
+  justify-content: center;
+}
+
+.navbar-hamburger span {
+  display: block;
+  width: 26px;
+  height: 3.5px;
+  background: #fff;
+  border-radius: 2px;
+}
+
+.navbar-menu-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.92);
+  z-index: 1500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.navbar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  align-items: center;
+  font-size: 2.4rem;
+}
+
+.nav-menu-link {
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.14s;
+}
+
+.nav-menu-link:hover {
+  color: #ffc107;
+}
