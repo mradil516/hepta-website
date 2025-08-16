@@ -1,13 +1,13 @@
 {
   "files": {
-    "main.css": "/hepta-website/static/css/main.2599bdb4.css",
-    "main.js": "/hepta-website/static/js/main.b46080bf.js",
+    "main.css": "/hepta-website/static/css/main.c5abd660.css",
+    "main.js": "/hepta-website/static/js/main.97f6e06d.js",
     "index.html": "/hepta-website/index.html",
-    "main.2599bdb4.css.map": "/hepta-website/static/css/main.2599bdb4.css.map",
-    "main.b46080bf.js.map": "/hepta-website/static/js/main.b46080bf.js.map"
+    "main.c5abd660.css.map": "/hepta-website/static/css/main.c5abd660.css.map",
+    "main.97f6e06d.js.map": "/hepta-website/static/js/main.97f6e06d.js.map"
   },
   "entrypoints": [
-    "static/css/main.2599bdb4.css",
-    "static/js/main.b46080bf.js"
+    "static/css/main.c5abd660.css",
+    "static/js/main.97f6e06d.js"
   ]
 }
