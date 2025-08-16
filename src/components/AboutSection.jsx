@@ -31,7 +31,7 @@ const AboutSection = () => {
     <section className="about-section" id="about-section">
       <div className="about-image" ref={imageRef}>
         <img
-          src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34"
+          src="https://preview.colorlib.com/theme/hepta/images/slider-2.jpg"
           alt="Paris"
         />
       </div>

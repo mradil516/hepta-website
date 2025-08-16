@@ -1,85 +1,134 @@
 header.hero {
-  height: 100vh; /* Full viewport height */
-  background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1500&q=80') center/cover no-repeat !important;
-  color: white;
   position: relative;
-  display: flex;
-  align-items: center;
-  margin: 0;
-  padding: 0;
+  height: 100vh;
+  background: url("https://preview.colorlib.com/theme/hepta/images/slider-1.jpg")
+    center/cover no-repeat;
+  overflow: hidden;
+  font-family: system-ui, -apple-system, Segoe UI, Georgia, 'Times New Roman', Times, serif, Arial, sans-serif;
 }
 
-
-/* Ensure navbar/header sits on top and doesn't push hero down */
-header, .navbar {
+/* Navbar */ 
+.navbar {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
-  background: transparent !important;
-  z-index: 100;
+  padding: 20px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 9999;
 }
 
-.hero-overlay {
-  width: 100%;
-  text-align: center;
+.logo {
+  font-size: 26px;
+  font-weight: bold;
+  color: #fff;
+  cursor: pointer;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.6);
+}
+
+.hamburger {
+  font-size: 28px;
+  color: #fff;
+  cursor: pointer;
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.6);
+} 
+
+/* Side menu */
+.side-menu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 240px;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.9);
+  color: #fff;
   padding: 60px 20px;
-  position: relative;
+  z-index: 10000;
 }
 
+.side-menu ul {
+  list-style: none;
+  padding: 0;
+}
+
+.side-menu ul li {
+  margin: 20px 0;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.side-menu ul li:hover {
+  color: #c3d4da;
+}
+
+/* Hero content */
 .hero-content {
+  position: relative;
+  z-index: 1;
+  height: 100%;
   max-width: 900px;
   margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 28px;
+  color: #fff;
 }
 
-.hero-content h1 {
-  font-size: 48px;
-  font-weight: 800;
-  margin-bottom: 12px;
-}
-
-.hero-content p {
-  font-size: 16px;
-  margin-bottom: 18px;
-  color: #f0f0f0;
-}
-
-.hero-content span {
-  font-weight: 600;
-  color: #ffe607;
-}
-
-.hero-actions button {
-  margin: 0 6px;
-  padding: 10px 20px;
+/* Visit Colorlib button - changed to gray */
+.hero-content button {
+  background-color: rgb(228, 221, 221);
+  color: white;
   border: none;
-  background-color: #ffffff; 
-  color: #222;
-  font-weight: bold;
+  padding: 10px 24px;
+  font-size: 16px;
+  border-radius: 6px;
   cursor: pointer;
-  border-radius: 4px;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition: background 0.3s ease;
 }
 
-.hero-actions button:hover {
-  background-color: #e0e0e0; 
-  color: #000;
+.hero-content button:hover {
+  background-color: rgb(255, 236, 236);
 }
 
+/* Scroll button */
 .scroll-down {
   position: absolute;
-  bottom: 18px;
   left: 50%;
   transform: translateX(-50%);
+  bottom: 28px;
+  z-index: 1;
   background: transparent;
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  padding: 8px 12px;
+  color: #fff;
+  border: 2px solid #fff;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-size: 14px;
+  letter-spacing: 1px;
   cursor: pointer;
-  font-weight: bold;
+  transition: background 0.25s ease, color 0.25s ease;
+  text-shadow: 1px 1px 6px rgba(0,0,0,0.75);
 }
 
 .scroll-down:hover {
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.8); 
+  background: #fff;
+  color: #000;
+}
+
+.logo::before,
+.logo::after,
+.hamburger::before,
+.hamburger::after {
+  content: none !important;
+}
+
+/* Smooth scroll effect */
+html {
+  scroll-behavior: smooth;
 }

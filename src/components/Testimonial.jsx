@@ -3,17 +3,17 @@ import './Testimonial.css';
 
 const testimonials = [
   {
-    img: 'https://i.pravatar.cc/60?img=5',
+    img: 'https://preview.colorlib.com/theme/hepta/images/person_1.jpg',
     name: 'Clare Gupta',
     text: `“Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean.”`,
   },
   {
-    img: 'https://i.pravatar.cc/60?img=12',
+    img: 'https://preview.colorlib.com/theme/hepta/images/person_2.jpg',
     name: 'Rogie Slater',
     text: `“Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean.”`,
   },
   {
-    img: 'https://i.pravatar.cc/60?img=20',
+    img: 'https://preview.colorlib.com/theme/hepta/images/person_1.jpg',
     name: 'John Doe',
     text: `“Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean.”`,
   },

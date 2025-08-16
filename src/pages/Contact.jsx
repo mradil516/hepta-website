@@ -4,17 +4,17 @@ import Footer from '../components/Footer';
 
 const testimonials = [
   {
-    img: 'https://i.pravatar.cc/60?img=5',
+    img: 'https://preview.colorlib.com/theme/hepta/images/person_1.jpg',
     name: 'Clare Gupta',
     text: `“Far far away, behind the word mountains, far from the countries Vokalia and Consonantia...”`,
   },
   {
-    img: 'https://i.pravatar.cc/60?img=12',
+    img: 'https://preview.colorlib.com/theme/hepta/images/person_2.jpg',
     name: 'Rogie Slater',
     text: `“Far far away, behind the word mountains, far from the countries Vokalia and Consonantia...”`,
   },
   {
-    img: 'https://i.pravatar.cc/60?img=20',
+    img: 'https://preview.colorlib.com/theme/hepta/images/person_3.jpg',
     name: 'John Doe',
     text: `“Far far away, behind the word mountains, far from the countries Vokalia and Consonantia...”`,
   },
@@ -52,7 +52,7 @@ export default function Contact() {
           ref={(el) => (animatedRefs.current[0] = el)}
         >
           <img
-            src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1500&q=80"
+            src="https://preview.colorlib.com/theme/hepta/images/slider-3.jpg"
             alt="Hero"
             className="hero-image"
           />
@@ -70,31 +70,10 @@ export default function Contact() {
           </div>
         </div>
 
-        {/* Testimonials */}
-        <section
-          className="testimonial-section scroll-animate"
-          ref={(el) => (animatedRefs.current[1] = el)}
-        >
-          <h2 className="testimonial-title">Happy Customers</h2>
-          <div className="testimonial-list">
-            {testimonials.map(({ img, name, text }, idx) => (
-              <div
-                className="testimonial-item scroll-animate"
-                key={idx}
-                ref={(el) => (animatedRefs.current[idx + 2] = el)}
-              >
-                <img src={img} alt={`${name} avatar`} className="testimonial-avatar" />
-                <p className="testimonial-text"><em>{text}</em></p>
-                <p className="testimonial-name">— {name}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
         {/* Contact Form + Info */}
         <div
           className="contact-container container scroll-animate"
-          ref={(el) => (animatedRefs.current[10] = el)}
+          ref={(el) => (animatedRefs.current[1] = el)}
         >
           <div className="form-section">
             <input type="text" placeholder="Name" />
@@ -116,6 +95,28 @@ export default function Contact() {
             <p>info@yourdomain.com</p>
           </div>
         </div>
+
+        {/* Testimonials */}
+        <section
+          className="testimonial-section scroll-animate"
+          ref={(el) => (animatedRefs.current[2] = el)}
+        >
+          <h2 className="testimonial-title">Happy Customers</h2>
+          <div className="testimonial-list">
+            {testimonials.map(({ img, name, text }, idx) => (
+              <div
+                className="testimonial-item scroll-animate"
+                key={idx}
+                ref={(el) => (animatedRefs.current[idx + 3] = el)}
+              >
+                <img src={img} alt={`${name} avatar`} className="testimonial-avatar" />
+                <p className="testimonial-text"><em>{text}</em></p>
+                <p className="testimonial-name">— {name}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
       </div>
 
       <Footer />

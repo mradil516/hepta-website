@@ -11,7 +11,7 @@ const sampleCards = [
     excerpt:
       "Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.",
     image:
-      "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=60",
+     "https://preview.colorlib.com/theme/hepta/images/img_1.jpg",
   },
   {
     id: 2,
@@ -19,7 +19,7 @@ const sampleCards = [
     excerpt:
       "For far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.",
     image:
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=60",
+      "https://preview.colorlib.com/theme/hepta/images/img_2.jpg",
   },
   {
     id: 3,
@@ -27,7 +27,7 @@ const sampleCards = [
     excerpt:
       "For far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.",
     image:
-      "https://images.unsplash.com/photo-1754465164919-ea935adfb7db?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHw5fHx8ZW58MHx8fHx8"
+     "https://preview.colorlib.com/theme/hepta/images/img_3.jpg",
   },
 ];
 
@@ -35,19 +35,25 @@ const carouselImages = [
   {
     id: 1,
     image:
-      "https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=1500&q=60",
+      "https://preview.colorlib.com/theme/hepta/images/slider-5.jpg",
     alt: "city street backpacker",
   },
   {
     id: 2,
     image:
-      "https://images.unsplash.com/photo-1491553895911-0055eca6402d?auto=format&fit=crop&w=1500&q=60",
+      "https://preview.colorlib.com/theme/hepta/images/slider-6.jpg",
     alt: "bridge view",
   },
   {
     id: 3,
     image:
-      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1500&q=60",
+      "https://preview.colorlib.com/theme/hepta/images/slider-2.jpg",
+    alt: "living room interior",
+  },
+    {
+    id: 4,
+    image:
+      "https://preview.colorlib.com/theme/hepta/images/slider-3.jpg",
     alt: "living room interior",
   },
 ];
@@ -157,7 +163,7 @@ export default function BlogPost() {
                   <img src={card.image} alt={card.title} />
                 </div>
                 <div className="bp-card-body">
-                  <span className="bp-meta">January 9, 2025</span>
+                  <span className="bp-meta">February 26, 2018</span>
                   <h3 className="bp-card-title">{card.title}</h3>
                   <p className="bp-card-excerpt">{card.excerpt}</p>
                 </div>

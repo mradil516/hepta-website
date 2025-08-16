@@ -3,25 +3,26 @@ import './TopDestination.css';
 
 const destinations = [
   {
-    img: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=400&q=80',
+    img: 'https://preview.colorlib.com/theme/hepta/images/img_1.jpg',
     title: 'Food & Wines',
     stars: 4,
     reviews: '3,239 reviews',
   },
   {
-    img: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80',
-    title: 'Resort & Spa',
+   
+   img: 'https://preview.colorlib.com/theme/hepta/images/img_2.jpg',
+   title:'Resort & Spa',
     stars: 4,
     reviews: '4,921 reviews',
   },
   {
-    img: 'https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=400&q=80',
+    img: 'https://preview.colorlib.com/theme/hepta/images/img_4.jpg',
     title: 'Hotel Rooms',
     stars: 4,
     reviews: '2,112 reviews',
   },
   {
-    img: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=400&q=80', // Real mountain
+    img: 'https://preview.colorlib.com/theme/hepta/images/img_5.jpg', // Real mountain
     title: 'Mountain',
     stars: 4,
     reviews: '6,421 reviews',

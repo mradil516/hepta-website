@@ -3,7 +3,6 @@
   color: #333;
 }
 
-
 .scroll-animate {
   opacity: 0;
   transform: translateY(30px);
@@ -98,13 +97,12 @@
   color: #333;
 }
 
-
 .contact-container {
   display: flex;
   justify-content: space-around;
   padding: 60px 40px;
+  margin-top: 60px; /* ✅ Added gap below hero section */
   background-color: #fff;
-
 
   box-shadow: none !important;
   filter: none !important;
@@ -125,12 +123,18 @@
   gap: 15px;
 }
 
+/* Updated input and textarea styling */
 .form-section input,
 .form-section textarea {
   width: 100%;
-  padding: 12px;
+  padding: 16px;        /* increased from 12px for more height */
+  font-size: 1.1rem;    /* bigger text inside the boxes */
   border: 1px solid #ccc;
   border-radius: 4px;
+}
+
+.form-section textarea {
+  min-height: 150px;    /* bigger send message box */
 }
 
 .form-section button {
@@ -154,7 +158,6 @@
   font-size: 0.8rem;
 }
 
-
 .hero-image,
 .hero-section img,
 .background-section img,
@@ -166,12 +169,9 @@
   -webkit-box-shadow: none !important;
   filter: none !important;
   -webkit-filter: none !important;
-  -webkit-filter: none !important;
-
   background-blend-mode: normal !important;
   mix-blend-mode: normal !important;
 }
-
 
 .news-banner .overlay,
 .hero-section .overlay,
@@ -205,7 +205,6 @@
   background-color: transparent !important;
   background-blend-mode: normal !important;
 }
-
 
 .hero-section svg,
 .hero-image svg,

@@ -7,8 +7,9 @@
 /* Hero Section */
 .gallery-hero {
   position: relative;
-  height: 70vh;
+  height: 100vh;
   background-size: cover;
+  background-repeat: no-repeat;
   background-position: center;
   display: flex;
   align-items: center;
@@ -21,67 +22,101 @@
 }
 
 .gallery-hero h1 {
-  font-size: 3rem;
+  font-size: 5rem;
   font-weight: bold;
 }
 
 .gallery-hero p {
-  font-size: 1rem;
+  font-size: 2rem;
   margin-top: 10px;
 }
 
 .colorlib {
-  color: yellow;
+  color: gray;
 }
 
 /* Gallery Images Grid */
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
   padding: 40px;
   background: #fff;
 }
 
 .gallery-item img {
   width: 100%;
-  height: 250px;
+  height: 180px;
   object-fit: cover;
   display: block;
+  border-radius: 6px;
 }
 
-/* Footer Section */
-.footer.page-section {
-  background: #111;
-  color: #fff;
-  padding: 60px 20px 20px;
+/* Make 9th and 10th images bigger: span 2 columns each */
+.gallery-item.big {
+  grid-column: span 2;
 }
 
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
+.gallery-item.big img {
+  height: 300px;
 }
 
-.footer-links {
+/* Ensure responsive behavior: on smaller screens big items won't break layout */
+@media (max-width: 900px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .gallery-item.big {
+    grid-column: span 2; /* still full width in 2-column layout */
+  }
+  .gallery-item.big img {
+    height: 260px;
+  }
+}
+
+@media (max-width: 480px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+  .gallery-item.big {
+    grid-column: span 1;
+  }
+  .gallery-item.big img {
+    height: 220px;
+  }
+}
+
+/* ===== FOOTER STYLES (from your Footer.css) ===== */
+.footer {
+  background-color: #111;
+  color: #ccc;
+  padding: 50px 20px 20px;
+  font-family: Arial, sans-serif;
+}
+
+.footer-container {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(4, 1fr);
   gap: 40px;
+  max-width: 1200px;
+  margin: auto;
 }
 
-.footer-column h4 {
+.footer-column h3 {
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
   margin-bottom: 15px;
-  font-size: 18px;
-  border-bottom: 2px solid #444;
-  padding-bottom: 8px;
 }
 
 .footer-column ul {
   list-style: none;
   padding: 0;
+  margin: 0;
 }
 
 .footer-column ul li {
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .footer-column ul li a {
@@ -91,97 +126,103 @@
 }
 
 .footer-column ul li a:hover {
-  color: yellow;
+  color: #fff;
 }
 
-.contact-info p {
-  margin: 8px 0;
+.footer-column p {
+  font-size: 14px;
+  margin: 10px 0;
 }
 
-.subscribe-form {
+.footer-column em {
+  font-style: italic;
+  font-weight: bold;
+}
+
+.subscribe-box {
   display: flex;
   align-items: center;
-  gap: 8px;
+  border-bottom: 1px solid #666;
+  padding-bottom: 5px;
+  max-width: 250px;
 }
 
-.subscribe-form input {
-  padding: 8px;
+.subscribe-box input {
   flex: 1;
+  background: transparent;
   border: none;
-  border-radius: 4px;
   outline: none;
+  color: #ccc;
+  padding: 5px;
 }
 
-.subscribe-form button {
-  padding: 8px 12px;
+.subscribe-box button {
+  background: none;
   border: none;
-  background: yellow;
-  color: #111;
-  font-size: 16px;
+  color: #ccc;
+  font-size: 18px;
   cursor: pointer;
-  border-radius: 4px;
-  transition: background 0.3s ease;
 }
 
-.subscribe-form button:hover {
-  background: orange;
+.subscribe-box button:hover {
+  color: #fff;
 }
 
-.footer-divider {
-  border: 0;
+hr {
+  border: none;
   border-top: 1px solid #333;
   margin: 30px 0;
 }
 
 .footer-bottom {
+  max-width: 1200px;
+  margin: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 15px;
   text-align: center;
-  gap: 10px;
+  font-size: 13px;
 }
 
-.footer-bottom p {
+.footer-bottom a {
   color: #ccc;
-  font-size: 14px;
-}
-
-.footer-social {
-  display: flex;
-  gap: 10px;
-}
-
-.social-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: #222;
-  color: #fff;
-  font-size: 16px;
-  transition: background 0.3s ease;
   text-decoration: none;
 }
 
-.social-icon:hover {
-  background: yellow;
-  color: #111;
+.footer-bottom a:hover {
+  color: #fff;
 }
 
-/* Responsive Adjustments */
-@media (max-width: 768px) {
-  .footer-links {
+.heart {
+  color: #888;
+}
+
+.social-icons a {
+  color: #ccc;
+  margin: 0 8px;
+  font-size: 16px;
+  transition: color 0.3s ease;
+}
+
+.social-icons a:hover {
+  color: #fff;
+}
+
+/* Responsive footer */
+@media (max-width: 900px) {
+  .footer-container {
     grid-template-columns: 1fr 1fr;
+    text-align: center;
   }
 }
 
-@media (max-width: 480px) {
-  .footer-links {
+@media (max-width: 600px) {
+  .footer-container {
     grid-template-columns: 1fr;
   }
 }
+
 /* Scroll animation base */
 .scroll-animate {
   opacity: 0;
@@ -193,4 +234,3 @@
   opacity: 1;
   transform: translateY(0);
 }
-

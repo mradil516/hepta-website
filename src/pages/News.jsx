@@ -1,142 +1,233 @@
-// News.jsx (unchanged)
-import React from "react";
+import React, { useEffect } from "react";
 import "./News.css";
+import {
+  FaFacebookF,
+  FaTwitter,
+  FaInstagram,
+  FaLinkedinIn,
+  FaYoutube
+} from "react-icons/fa";
+import { FiSend } from "react-icons/fi";
 
-const posts = new Array(6).fill(0).map((_, i) => ({
-  id: i,
-  date: "FEBRUARY 26, 2018",
-  title: "Free Template by Colorlib",
-  img: `https://picsum.photos/seed/post${i}/600/400`,
-}));
+const blogPosts = [
+  {
+    date: "February 26, 2018",
+    title: "Free Template by Colorlib",
+    img: "https://preview.colorlib.com/theme/hepta/images/img_1.jpg"
+  },
+  {
+    date: "February 26, 2018",
+    title: "Free Template by Colorlib",
+    img: "https://preview.colorlib.com/theme/hepta/images/img_2.jpg"
+  },
+  {
+    date: "February 26, 2018",
+    title: "Free Template by Colorlib",
+    img: "https://preview.colorlib.com/theme/hepta/images/img_1.jpg"
+  },
+  {
+    date: "February 26, 2018",
+    title: "Free Template by Colorlib",
+    img: "https://preview.colorlib.com/theme/hepta/images/img_2.jpg"
+  },
+  {
+    date: "February 26, 2018",
+    title: "Free Template by Colorlib",
+    img: "https://preview.colorlib.com/theme/hepta/images/img_1.jpg"
+  },
+  {
+    date: "February 26, 2018",
+    title: "Free Template by Colorlib",
+    img: "https://preview.colorlib.com/theme/hepta/images/img_2.jpg"
+  }
+];
 
-const popular = posts.slice(0, 4);
+const popularPosts = [
+  {
+    date: "February 27, 2018",
+    title: "Free Template by Colorlib",
+    img: "https://preview.colorlib.com/theme/hepta/images/img_1.jpg"
+  },
+  {
+    date: "February 27, 2018",
+    title: "Free Template by Colorlib",
+    img: "https://preview.colorlib.com/theme/hepta/images/img_2.jpg"
+  },
+  {
+    date: "February 27, 2018",
+    title: "Free Template by Colorlib",
+    img: "https://preview.colorlib.com/theme/hepta/images/img_1.jpg"
+  },
+  {
+    date: "February 27, 2018",
+    title: "Free Template by Colorlib",
+    img: "https://preview.colorlib.com/theme/hepta/images/img_2.jpg"
+  }
+];
 
 export default function News() {
+  useEffect(() => {
+    const reveals = document.querySelectorAll(".reveal");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    reveals.forEach((el) => observer.observe(el));
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div className="news-page">
-      {/* HERO / HEADER */}
-      <header className="news-hero">
-        <div className="news-hero-overlay">
-          <div className="news-hero-inner">
-            <div className="logo">Hepta</div>
-            <h1 className="hero-title">Blog</h1>
-            <p className="hero-sub">
-              A free template by{" "}
-              <a
-                href="https://colorlib.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ color: "inherit", textDecoration: "underline", cursor: "pointer" }}
-              >
-                Colorlib
-              </a>
-              . Download and share!
-            </p>
+      {/* Hero Section */}
+      <section
+        className="hero reveal"
+        style={{
+          backgroundImage: `url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1500&q=80')`
+        }}
+      >
+        <div className="hero-overlay">
+          <h1>Blog</h1>
+          <p>
+            A free template by{" "}
+            <a
+              href="https://colorlib.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Colorlib
+            </a>
+            . Download and share!
+          </p>
+        </div>
+      </section>
+
+      {/* Main Content */}
+      <div className="news-container">
+        <div className="news-grid">
+          {blogPosts.map((post, index) => (
+            <div key={index} className="news-card reveal">
+              <img src={post.img} alt={post.title} />
+              <div className="news-info">
+                <span>{post.date}</span>
+                <h3>{post.title}</h3>
+              </div>
+            </div>
+          ))}
+
+          {/* Pagination */}
+          <div className="pagination reveal">
+            <button className="active">1</button>
+            <button>2</button>
+            <button>3</button>
           </div>
         </div>
-      </header>
 
-      {/* MAIN CONTENT */}
-      <main className="news-container">
-        <div className="content-left">
-          <div className="posts-grid">
-            {posts.map((p) => (
-              <article key={p.id} className="post-card">
-                <div
-                  className="post-thumb"
-                  style={{ backgroundImage: `url(${p.img})` }}
-                />
-                <div className="post-body">
-                  <div className="post-date">{p.date}</div>
-                  <h3 className="post-title">{p.title}</h3>
+        {/* Sidebar */}
+        <aside className="sidebar reveal">
+          {/* Search */}
+          <div className="search-box">
+            <input type="text" placeholder="Search..." />
+          </div>
+
+          {/* Popular Posts */}
+          <div className="popular-posts">
+            <h4>Popular Post</h4>
+            {popularPosts.map((post, idx) => (
+              <div key={idx} className="popular-item reveal">
+                <img src={post.img} alt={post.title} />
+                <div>
+                  <span>{post.date}</span>
+                  <p>{post.title}</p>
                 </div>
-              </article>
+              </div>
             ))}
           </div>
-        </div>
 
-        <aside className="content-right">
-          <div className="search-box">
-            <input className="search-input" placeholder="Search..." />
-          </div>
-
-          <div className="sidebar-widget">
-            <h4 className="widget-title">Popular Post</h4>
-            <ul className="popular-list">
-              {popular.map((p) => (
-                <li key={p.id} className="popular-item">
-                  <img src={p.img} alt="" />
-                  <div className="popular-meta">
-                    <div className="popular-date">{p.date}</div>
-                    <div className="popular-title">{p.title}</div>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="sidebar-widget categories-widget">
-            <h4 className="widget-title">Categories</h4>
-            <ul className="categories-list">
-              <li>Events <span>(12)</span></li>
-              <li>Resto bar <span>(4)</span></li>
-              <li>Celebration <span>(23)</span></li>
-              <li>Promos <span>(8)</span></li>
+          {/* Categories */}
+          <div className="categories reveal">
+            <h4>Categories</h4>
+            <ul>
+              <li>Events (12)</li>
+              <li>Resto Bar (4)</li>
+              <li>Celebration (23)</li>
+              <li>Promos (8)</li>
             </ul>
           </div>
         </aside>
-      </main>
+      </div>
 
-      {/* FOOTER */}
-      <footer className="news-footer">
-        <div className="footer-inner">
-          <div className="footer-col">
-            <h5>Quick Link</h5>
+      {/* Footer Section */}
+      <footer className="footer reveal">
+        <div className="footer-container">
+          {/* Quick Link */}
+          <div className="footer-column">
+            <h3>Quick Link</h3>
             <ul>
-              <li>About Us</li>
-              <li>Terms & Conditions</li>
-              <li>Privacy Policy</li>
-              <li>Help</li>
-              <li>Rooms</li>
+              <li><a href="#">About Us</a></li>
+              <li><a href="#">Terms &amp; Conditions</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Help</a></li>
+              <li><a href="#">Rooms</a></li>
             </ul>
           </div>
 
-          <div className="footer-col">
-            <h5>Support</h5>
+          {/* Support */}
+          <div className="footer-column">
+            <h3>Support</h3>
             <ul>
-              <li>Our Location</li>
-              <li>The Hosts</li>
-              <li>About</li>
-              <li>Contact</li>
-              <li>Restaurant</li>
+              <li><a href="#">Our Location</a></li>
+              <li><a href="#">The Hosts</a></li>
+              <li><a href="#">About</a></li>
+              <li><a href="#">Contact</a></li>
+              <li><a href="#">Restaurant</a></li>
             </ul>
           </div>
 
-          <div className="footer-col">
-            <h5>Contact Info</h5>
-            <p className="contact-line">
-              Address: 98 West 21th Street, Suite 721 New York NY 10016
-            </p>
-            <p className="contact-line">Phone: (+1) 435 3533</p>
-            <p className="contact-line">Email: info@yourdomain.com</p>
+          {/* Contact Info */}
+          <div className="footer-column">
+            <h3>Contact Info</h3>
+            <p><em>Address:</em><br />98 West 21th Street, Suite 721<br />New York NY 10016</p>
+            <p><em>Phone:</em><br />(+1) 435 3533</p>
+            <p><em>Email:</em><br />info@yourdomain.com</p>
           </div>
 
-          <div className="footer-col subscribe-col">
-            <h5>Subscribe</h5>
+          {/* Subscribe */}
+          <div className="footer-column">
+            <h3>Subscribe</h3>
             <p>Sign up for our newsletter</p>
-            <div className="subscribe-row">
-              <input className="subscribe-input" placeholder="Your email..." />
-              <button className="subscribe-btn">→</button>
+            <div className="subscribe-box">
+              <input type="email" placeholder="Your email..." />
+              <button><FiSend /></button>
             </div>
           </div>
         </div>
 
+        {/* Divider */}
+        <hr />
+
+        {/* Bottom Bar */}
         <div className="footer-bottom">
           <p>
-            Copyright © 2025 All rights reserved | This template is made with
-            ❤️ by Colorlib
+            Copyright © 2025 All rights reserved | This template is made with{" "}
+            <span className="heart">❤</span> by{" "}
+            <a href="https://colorlib.com">Colorlib</a>
           </p>
-          <div className="social-icons">f &nbsp; t &nbsp; ɪ</div>
+          <div className="social-icons">
+            <a href="#"><FaFacebookF /></a>
+            <a href="#"><FaTwitter /></a>
+            <a href="#"><FaInstagram /></a>
+            <a href="#"><FaLinkedinIn /></a>
+            <a href="#"><FaYoutube /></a>
+          </div>
         </div>
       </footer>
     </div>

@@ -1,30 +1,23 @@
 .footer {
-  background-color: #121212;
+  background-color: #111;
   color: #ccc;
-  padding: 40px 20px 20px;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  font-size: 14px;
+  padding: 50px 20px 20px;
+  font-family: Arial, sans-serif;
 }
 
-.footer-links {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  max-width: 1100px;
-  margin: 0 auto 40px;
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
   gap: 40px;
+  max-width: 1200px;
+  margin: auto;
 }
 
-.footer-column {
-  flex: 1 1 190px;
-  min-width: 180px;
-}
-
-.footer-column h4 {
-  font-weight: bold;
-  margin-bottom: 18px;
+.footer-column h3 {
   color: #fff;
-  font-size: 15px;
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 15px;
 }
 
 .footer-column ul {
@@ -38,140 +31,105 @@
 }
 
 .footer-column ul li a {
-  color: #bbb;
+  color: #ccc;
   text-decoration: none;
-  font-size: 13px;
   transition: color 0.3s ease;
 }
 
 .footer-column ul li a:hover {
-  color: #1eb2a6;
+  color: #fff;
 }
 
-.contact-info p {
-  line-height: 1.5;
-  font-size: 12.5px;
-  color: #b2b2b2;
-  margin-bottom: 12px;
+.footer-column p {
+  font-size: 14px;
+  margin: 10px 0;
 }
 
-.subscribe p {
-  color: #999;
-  font-size: 13px;
-  margin-bottom: 12px;
+.footer-column em {
+  font-style: italic;
+  font-weight: bold;
 }
 
-.subscribe-form {
+.subscribe-box {
   display: flex;
   align-items: center;
+  border-bottom: 1px solid #666;
+  padding-bottom: 5px;
+  max-width: 250px;
 }
 
-.subscribe-form input[type="email"] {
+.subscribe-box input {
+  flex: 1;
   background: transparent;
   border: none;
-  border-bottom: 1px solid #555;
-  padding: 6px 8px;
-  color: #ccc;
-  font-size: 14px;
-  min-width: 160px;
   outline: none;
-  transition: border-color 0.3s ease;
+  color: #ccc;
+  padding: 5px;
 }
 
-.subscribe-form input[type="email"]::placeholder {
-  color: #666;
-  font-size: 13px;
-}
-
-.subscribe-form input[type="email"]:focus {
-  border-color: #1eb2a6;
-}
-
-.subscribe-form button {
+.subscribe-box button {
   background: none;
   border: none;
-  margin-left: 10px;
-  cursor: pointer;
-  color: #1eb2a6;
+  color: #ccc;
   font-size: 18px;
-  display: flex;
-  align-items: center;
-  transition: color 0.3s ease;
-  padding: 0;
+  cursor: pointer;
 }
 
-.subscribe-form button:hover {
-  color: #149488;
+.subscribe-box button:hover {
+  color: #fff;
 }
 
-.footer-divider {
-  border: 0;
-  height: 1px;
-  background: #2a2a2a;
-  margin-bottom: 25px;
-  max-width: 1100px;
-  margin-left: auto;
-  margin-right: auto;
+hr {
+  border: none;
+  border-top: 1px solid #333;
+  margin: 30px 0;
 }
 
 .footer-bottom {
-  max-width: 1100px;
-  margin: 0 auto;
+  max-width: 1200px;
+  margin: auto;
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
   align-items: center;
-  color: #777;
-  font-size: 12px;
-  flex-wrap: wrap;
   gap: 15px;
-}
-
-.footer-bottom p {
-  margin: 0;
-}
-
-.footer-social {
-  display: flex;
-  gap: 18px;
-}
-
-.social-icon {
-  display: inline-block;
-  width: 18px;
-  height: 18px;
-  color: #777;
-  font-size: 14px;
   text-align: center;
-  line-height: 18px;
+  font-size: 13px;
+}
+
+.footer-bottom a {
+  color: #ccc;
   text-decoration: none;
+}
+
+.footer-bottom a:hover {
+  color: #fff;
+}
+
+.heart {
+  color: #888;
+}
+
+.social-icons a {
+  color: #ccc;
+  margin: 0 8px;
+  font-size: 16px;
   transition: color 0.3s ease;
-  font-weight: bold;
-  user-select: none;
-  font-family: Arial, sans-serif;
-  border-radius: 3px;
 }
 
-.social-icon:hover {
-  color: #1eb2a6;
+.social-icons a:hover {
+  color: #fff;
 }
-
-/* Social icon colors on hover */
-.social-icon.facebook:hover { color: #3b5998; }
-.social-icon.twitter:hover { color: #00acee; }
-.social-icon.instagram:hover { color: #e1306c; }
-.social-icon.linkedin:hover { color: #0e76a8; }
-.social-icon.youtube:hover { color: #ff0000; }
 
 /* Responsive */
-@media (max-width: 768px) {
-  .footer-links {
-    flex-direction: column;
-    gap: 30px;
-  }
-
-  .footer-bottom {
-    flex-direction: column;
-    gap: 12px;
+@media (max-width: 900px) {
+  .footer-container {
+    grid-template-columns: 1fr 1fr;
     text-align: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-container {
+    grid-template-columns: 1fr;
   }
 }
